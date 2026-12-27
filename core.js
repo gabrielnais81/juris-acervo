@@ -28,5 +28,7 @@ function search(rows,{query='',court='',theme='',sort='recent'}={}){
 function csvCell(value){let s=String(value??'');if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function csv(rows){const keys=['title','court','body','process','date','tags','summary','holding','notes','url'];const names=['Título','Tribunal','Órgão julgador','Processo','Data','Temas','Ementa / resumo','Tese','Anotações','Fonte'];return '\uFEFF'+[names.map(csvCell).join(';'),...rows.map(r=>keys.map(k=>csvCell(k==='tags'?r.tags.join(', '):r[k])).join(';'))].join('\r\n');}
 function parseBackup(source){const data=JSON.parse(source);if(!data||data.version!==1||!Array.isArray(data.decisions))throw Error('Formato incompatível. Use um backup JSON do JurisAcervo.');if(data.decisions.length>3000)throw Error('Limite de 3.000 decisões por importação.');return data.decisions.map(validate);}
-const api={normalize,safeURL,validate,search,csv,parseBackup};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.JurisCore=api;
+function toggleSelection(selected,id){if(selected.includes(id))return selected.filter(x=>x!==id);if(selected.length>=2)throw Error('Selecione no máximo duas decisões.');return [...selected,id];}
+function comparison(rows,ids){if(ids.length!==2||ids[0]===ids[1])throw Error('Selecione duas decisões distintas.');const chosen=ids.map(id=>rows.find(r=>r.id===id));if(chosen.some(r=>!r))throw Error('Uma das decisões não está mais disponível.');return chosen;}
+const api={normalize,safeURL,validate,search,csv,parseBackup,toggleSelection,comparison};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.JurisCore=api;
 })(typeof window==='undefined'?globalThis:window);

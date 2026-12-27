@@ -7,3 +7,7 @@ test('orders dates and missing dates last',()=>{let c=C.validate({title:'Outro',
 test('rejects unsafe links',()=>{assert.equal(C.safeURL('javascript:alert(1)'),'');assert.equal(C.safeURL('https://example.org'),'https://example.org/');assert.throws(()=>C.validate({title:'x',court:'X',url:'file:///etc/passwd'}));});
 test('backup validation',()=>{assert.deepEqual(C.parseBackup(JSON.stringify({version:1,decisions:[a,b]})),[a,b]);assert.throws(()=>C.parseBackup('{"version":2,"decisions":[]}'));assert.throws(()=>C.parseBackup('{"version":1,"decisions":[{}]}'));});
 test('CSV escapes quotes and formula prefixes',()=>{const r=C.validate({title:'=1+1',court:'STJ',summary:'aspas "a"; linha\nseguinte'});const s=C.csv([r]);assert.ok(s.startsWith('\uFEFF'));assert.ok(s.includes('"\'=1+1"'));assert.ok(s.includes('aspas ""a""; linha\nseguinte'));});
+
+test('comparison requires two different existing records',()=>{const rows=[{...a,id:'a'},{...b,id:'b'}];assert.deepEqual(C.comparison(rows,['b','a']),[rows[1],rows[0]]);assert.throws(()=>C.comparison(rows,['a','a']));assert.throws(()=>C.comparison(rows,['a','x']));});
+test('comparison selection toggles and limits to two',()=>{assert.deepEqual(C.toggleSelection(['a'],'b'),['a','b']);assert.deepEqual(C.toggleSelection(['a','b'],'a'),['b']);assert.throws(()=>C.toggleSelection(['a','b'],'c'));});
+test('rejects malformed imports',()=>{assert.throws(()=>C.parseBackup(JSON.stringify({version:1,decisions:[{title:'x',court:'X',tags:[42]}]})));assert.throws(()=>C.validate({title:'x',court:'X',url:'https://a:b@host.test'}));});

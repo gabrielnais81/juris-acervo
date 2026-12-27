@@ -1,5 +1,7 @@
 # JurisAcervo
 
+**Versão 0.2.0 · MIT · Projeto em estágio inicial**
+
 Organizador local de jurisprudência para estudantes e pesquisadores do Direito. A ideia é facilitar a comparação de decisões a partir de seu contexto, tese, fontes e anotações, sem depender de uma conta ou de um servidor.
 
 ## Funcionalidades
@@ -7,6 +9,7 @@ Organizador local de jurisprudência para estudantes e pesquisadores do Direito.
 - Cadastro, edição e exclusão de registros com título, tribunal, órgão julgador, processo, data, temas, resumo, tese, anotações e fonte.
 - Busca textual insensível a acentos e maiúsculas; filtros por tribunal e tema.
 - Ordenação por julgamento recente, antigo ou título; indicadores do acervo.
+- Comparação lado a lado de duas decisões (selecione duas no acervo e clique em Comparar).
 - Exportação dos resultados filtrados para CSV (compatível com planilhas).
 - Backup completo em JSON e importação cumulativa com validação e deduplicação.
 - Exemplos fictícios opcionais, claramente identificados.
@@ -36,4 +39,8 @@ HTML, CSS e JavaScript sem dependências. `core.js` contém validação, busca e
 node --test core.test.js
 ```
 
-Sugestões para versões futuras: comparação lado a lado de julgados, anotações de divergências, exportação de referências e importação assistida de dados públicos.
+## Contribuições e manutenção
+
+O projeto está aberto a sugestões reais de usuários e colaboradores. Leia [CONTRIBUTING.md](CONTRIBUTING.md), consulte [ROADMAP.md](ROADMAP.md) e veja o [histórico de versões](CHANGELOG.md). Para problemas de segurança, consulte [SECURITY.md](SECURITY.md).
+
+Licença: [MIT](LICENSE). O projeto não possui adoção consolidada nem integração oficial com tribunais; seu objetivo é atender necessidades concretas de pesquisa jurídica.
